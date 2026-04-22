@@ -50,13 +50,13 @@ Linear topology with 3 switches and multiple hosts:
 ### Step 1: Start Ryu Controller
 ```bash
 ryu-manager learning_switch.py
-![alt text](image-1.png)
+![Ping Output](Screenshots/image-1.png)
 
-![alt text](image-2.png)
+![Ping Output](Screenshots/image-2.png)
 Step 2: Start Mininet
 sudo mn --topo linear,3 --controller remote --switch ovsk,protocols=OpenFlow13
 
-![alt text](image-8.png)
+![Ping Output](Screenshots/image-8.png)
 🧪 Testing & Validation
 ✔ Connectivity Test (Ping)
 mininet> pingall
@@ -65,29 +65,29 @@ and
 ✔ Latency Measurement
 mininet> h1 ping h2
 
-📸 Screenshot:
 
-![alt text](image-3.png)
+
+![Ping Output](Screenshots/image-3.png)
 
 ✔ Throughput Measurement (iperf)
 mininet> h2 iperf -s &
 mininet> h1 iperf -c h2
 
-![alt text](image-4.png)
+![Ping Output](Screenshots/image-4.png)
 
 
 📊 Flow Table Inspection
 sudo ovs-ofctl -O OpenFlow13 dump-flows s1
 
-![alt text](image-5.png)
+![Ping Output](Screenshots/image-5.png)
 
 Adding FLow rules manually then reversing them to showpackets being dropped
-![alt text](image-6.png)
+![Ping Output](Screenshots/image-6.png)
 
 mininet>pingall (after refersing the flow)
-![alt text](image-7.png)
+![Ping Output](Screenshots/image-7.png)
 
 📂 Log File
 cat sdn_log.txt
 
-![alt text](image-9.png)
+![Ping Output](Screenshots/image-9.png)
